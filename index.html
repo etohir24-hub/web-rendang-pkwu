@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rendang Khas Padang — Kelompok 1 SMAN 1 Rancabungur</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <!-- Font Awesome for crisp UI icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            padang: {
+              maroon: '#7F1D1D',
+              dark: '#450A0A',
+              gold: '#D97706',
+              amber: '#F59E0B',
+              cream: '#FFFBEB',
+              sand: '#FEF3C7',
+              ink: '#1F2937'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle Minangkabau songket-inspired geometric pattern */
+    .bg-songket {
+      background-color: #7F1D1D;
+      background-image:
+        radial-gradient(rgba(217, 119, 6, 0.22) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(255, 251, 235, 0.08) 1.5px, #7F1D1D 1.5px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+    /* Custom scrollbar for smooth aesthetic */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFFBEB;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D97706;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7F1D1D;
+    }
+    /* Toast animation */
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-enter {
+      animation: slideUpFade 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-padang-cream text-padang-ink font-sans antialiased selection:bg-padang-gold selection:text-white min-h-screen flex flex-col">
+
+  <!-- ==================== STICKY HEADER / NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-padang-maroon/95 backdrop-blur-md text-padang-cream shadow-lg border-b border-padang-gold/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <a href="#" onclick="switchTab('order'); return false;" class="flex items-center gap-3 group min-w-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-padang-gold to-amber-500 flex items-center justify-center shadow-md shrink-0 group-hover:scale-105 transition">
+          <i class="fa-solid fa-fire-flame-curved text-padang-dark text-lg sm:text-xl"></i>
+        </div>
+        <div class="leading-tight truncate">
+          <h1 class="font-serif font-bold text-base sm:text-xl tracking-wide text-white truncate">Rendang Khas Padang</h1>
+          <p class="text-[11px] sm:text-xs text-amber-200 font-medium truncate">Kelompok 1 • SMAN 1 Rancabungur</p>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Tabs -->
+      <nav class="hidden md:flex items-center gap-1 bg-padang-dark/40 p-1 rounded-xl border border-padang-gold/30">
+        <button data-tab="order" onclick="switchTab('order')" class="nav-tab px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 bg-padang-gold text-white shadow">
+          <i class="fa-solid fa-utensils"></i> Pesan Menu
+        </button>
+        <button data-tab="dashboard" onclick="switchTab('dashboard')" class="nav-tab px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-amber-100 hover:bg-white/10">
+          <i class="fa-solid fa-chart-line"></i> Dashboard Keuangan
+        </button>
+        <button data-tab="about" onclick="switchTab('about')" class="nav-tab px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-amber-100 hover:bg-white/10">
+          <i class="fa-solid fa-users"></i> Tentang Kami
+        </button>
+      </nav>
+
+      <!-- Cart Trigger Button -->
+      <button onclick="openCartDrawer()" class="relative bg-padang-gold hover:bg-amber-500 text-padang-dark font-bold px-3.5 sm:px-4 py-2.5 rounded-xl shadow-md transition active:scale-95 flex items-center gap-2 shrink-0">
+        <i class="fa-solid fa-bag-shopping text-base sm:text-lg"></i>
+        <span class="hidden sm:inline text-sm">Keranjang</span>
+        <span id="headerCartBadge" class="bg-padang-maroon text-white text-xs font-extrabold px-2 py-0.5 rounded-full min-w-[22px] text-center">0</span>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Tabs -->
+    <div class="md:hidden border-t border-padang-gold/25 bg-padang-dark/30 px-3 py-2 flex items-center justify-around gap-1">
+      <button data-tab="order" onclick="switchTab('order')" class="nav-tab-mobile flex-1 py-2 px-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 bg-padang-gold text-white">
+        <i class="fa-solid fa-utensils"></i> Menu
+      </button>
+      <button data-tab="dashboard" onclick="switchTab('dashboard')" class="nav-tab-mobile flex-1 py-2 px-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 text-amber-100">
+        <i class="fa-solid fa-chart-line"></i> Keuangan
+      </button>
+      <button data-tab="about" onclick="switchTab('about')" class="nav-tab-mobile flex-1 py-2 px-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 text-amber-100">
+        <i class="fa-solid fa-users"></i> Tim Kami
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1">
+
+    <!-- ==================== TAB 1: ORDER / MENU ==================== -->
+    <section id="tab-order" class="tab-panel">
+
+      <!-- HERO SECTION -->
+      <div class="bg-songket text-white relative overflow-hidden border-b-4 border-padang-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
+          <div class="grid lg:grid-cols-12 gap-8 items-center">
+            <!-- Hero Copy -->
+            <div class="lg:col-span-7 space-y-5">
+              <div class="inline-flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 bg-amber-500/20 border border-amber-400/50 text-amber-200 text-xs font-semibold px-3 py-1.5 rounded-full">
+                  <i class="fa-solid fa-school"></i> PKWU Fase F • Kelas XI • TA 2026/2027
+                </span>
+                <!-- Real-time Stock Badge -->
+                <span id="heroStockBadge" class="inline-flex items-center gap-1.5 bg-emerald-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow-md">
+                  <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                  Sisa Stok Siklus 1: <span id="heroStockCount">8</span> Porsi
+                </span>
+              </div>
+
+              <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight text-white">
+                Rendang Khas Padang, <span class="text-amber-400 italic">Sumatera Barat</span>
+              </h2>
+
+              <p class="text-amber-100/95 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl">
+                Olahan <strong>daging sapi pilihan (½ kg)</strong> yang dimasak perlahan (<em>slow cooking</em>) bersama santan kental dan rempah-rempah tradisional khas Minangkabau hingga bumbu meresap dan mengering sempurna. Dikemas higienis dalam <strong>box food grade</strong>.
+              </p>
+
+              <!-- Quick Highlight Chips -->
+              <div class="flex flex-wrap gap-3 pt-1">
+                <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl px-4 py-2.5 flex items-center gap-2.5">
+                  <i class="fa-solid fa-tag text-amber-400 text-lg"></i>
+                  <div>
+                    <p class="text-[11px] text-amber-200 leading-none">Harga Utama</p>
+                    <p class="font-bold text-white text-sm sm:text-base">Rp25.000 / porsi</p>
+                  </div>
+                </div>
+                <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl px-4 py-2.5 flex items-center gap-2.5">
+                  <i class="fa-solid fa-box-open text-amber-400 text-lg"></i>
+                  <div>
+                    <p class="text-[11px] text-amber-200 leading-none">Kemasan</p>
+                    <p class="font-bold text-white text-sm sm:text-base">Box Food Grade</p>
+                  </div>
+                </div>
+                <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl px-4 py-2.5 flex items-center gap-2.5">
+                  <i class="fa-solid fa-clock text-amber-400 text-lg"></i>
+                  <div>
+                    <p class="text-[11px] text-amber-200 leading-none">Sistem</p>
+                    <p class="font-bold text-white text-sm sm:text-base">Pre-Order (Zero Waste)</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-3 pt-2">
+                <a href="#katalog-menu" class="bg-padang-gold hover:bg-amber-500 text-padang-dark font-bold px-6 py-3 rounded-xl shadow-lg transition active:scale-95 flex items-center gap-2 text-sm sm:text-base">
+                  <i class="fa-solid fa-cart-plus"></i> Pesan Sekarang
+                </a>
+                <button onclick="switchTab('dashboard')" class="bg-white/10 hover:bg-white/20 border border-amber-300/40 text-white font-semibold px-5 py-3 rounded-xl transition flex items-center gap-2 text-sm sm:text-base">
+                  <i class="fa-solid fa-chart-pie text-amber-300"></i> Lihat Laporan Keuangan
+                </button>
+              </div>
+            </div>
+
+            <!-- Hero Visual Card -->
+            <div class="lg:col-span-5">
+              <div class="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-padang-gold/60 bg-padang-dark/60 p-6 sm:p-8 text-center">
+                <!-- Decorative Minangkabau Rumah Gadang Roof SVG Illustration -->
+                <svg viewBox="0 0 360 210" class="w-full h-auto max-w-sm mx-auto drop-shadow-xl" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi Rendang Khas Padang">
+                  <defs>
+                    <linearGradient id="plateGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#FFFBEB"/>
+                      <stop offset="100%" stop-color="#FDE68A"/>
+                    </linearGradient>
+                    <linearGradient id="rendangGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#7C2D12"/>
+                      <stop offset="100%" stop-color="#450A0A"/>
+                    </linearGradient>
+                    <linearGradient id="sauceGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#9A3412"/>
+                      <stop offset="100%" stop-color="#431407"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- Warm ambient glow -->
+                  <ellipse cx="180" cy="115" rx="145" ry="70" fill="#D97706" opacity="0.18"/>
+                  <!-- Steam lines -->
+                  <path d="M135 55 Q128 40 138 28 T135 10" fill="none" stroke="#FEF3C7" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+                  <path d="M180 48 Q173 33 183 21 T180 3" fill="none" stroke="#FCD34D" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+                  <path d="M225 55 Q218 40 228 28 T225 10" fill="none" stroke="#FEF3C7" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+                  <!-- Ceramic Plate -->
+                  <ellipse cx="180" cy="138" rx="135" ry="52" fill="#D97706" opacity="0.35"/>
+                  <ellipse cx="180" cy="132" rx="130" ry="48" fill="url(#plateGrad)" stroke="#D97706" stroke-width="3"/>
+                  <ellipse cx="180" cy="130" rx="108" ry="37" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+                  <!-- Rich Rendang Gravy -->
+                  <ellipse cx="180" cy="126" rx="90" ry="30" fill="url(#sauceGrad)"/>
+                  <!-- Beef Chunks -->
+                  <path d="M115 122 C115 100, 155 92, 165 110 C172 124, 152 140, 128 138 C116 137, 115 130, 115 122Z" fill="url(#rendangGrad)" stroke="#B45309" stroke-width="1.2"/>
+                  <path d="M160 112 C164 88, 210 86, 218 108 C224 125, 200 138, 174 134 C162 132, 158 122, 160 112Z" fill="url(#rendangGrad)" stroke="#B45309" stroke-width="1.2"/>
+                  <path d="M198 120 C205 100, 245 102, 248 122 C250 137, 226 144, 206 139 C196 136, 195 128, 198 120Z" fill="url(#rendangGrad)" stroke="#B45309" stroke-width="1.2"/>
+                  <!-- Lime leaves & Red chili garnish -->
+                  <path d="M145 102 Q160 88 176 96 Q162 108 145 102Z" fill="#15803D" stroke="#052E16" stroke-width="1"/>
+                  <path d="M210 105 Q225 90 240 99 Q224 111 210 105Z" fill="#16A34A" stroke="#052E16" stroke-width="1"/>
+                  <ellipse cx="182" cy="108" rx="14" ry="4" transform="rotate(-15 182 108)" fill="#DC2626"/>
+                  <!-- Spice flecks -->
+                  <circle cx="140" cy="118" r="2.2" fill="#F59E0B"/>
+                  <circle cx="188" cy="118" r="2.2" fill="#FCD34D"/>
+                  <circle cx="222" cy="126" r="2" fill="#F59E0B"/>
+                  <circle cx="164" cy="130" r="1.8" fill="#FDE68A"/>
+                  <!-- Ribbon Badge -->
+                  <rect x="85" y="168" width="190" height="28" rx="14" fill="#D97706"/>
+                  <text x="180" y="186" text-anchor="middle" fill="#450A0A" font-size="11.5" font-weight="800" font-family="Inter, sans-serif">AUTENTIK • HIGIENIS • HALAL</text>
+                </svg>
+                <p class="mt-4 text-xs text-amber-200/90 font-medium">
+                  Disajikan dari resep asli dengan rempah lengkap: cabai merah, bawang, lengkuas, jahe, serai, daun kunyit, daun jeruk, ketumbar & kemiri.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MENU CATALOG SECTION -->
+      <div id="katalog-menu" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-padang-gold">Katalog Pre-Order</span>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-padang-maroon mt-1">Pilih Paket & Kustomisasi</h3>
+            <p class="text-sm text-gray-600 mt-1">Pilih varian porsi, tingkat kepedasan, dan tambahkan catatan sesuai selera Anda.</p>
+          </div>
+          <div id="stockAlertBar" class="bg-amber-100 border border-amber-300 text-amber-900 rounded-xl px-4 py-2.5 text-sm font-semibold flex items-center gap-2 shrink-0">
+            <i class="fa-solid fa-fire text-padang-gold"></i>
+            Tersedia <span id="catalogStockCount" class="font-extrabold text-padang-maroon">8</span> dari 8 porsi Siklus 1
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 lg:gap-8" id="menuGrid">
+          <!-- Menu cards rendered dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SELLER & FINANCIAL DASHBOARD ==================== -->
+    <section id="tab-dashboard" class="tab-panel hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+        <!-- Dashboard Header -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-2xl shadow-sm border border-amber-200/80">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-padang-gold bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">
+              <i class="fa-solid fa-chart-column"></i> Laporan Keuangan Usaha (PKWU)
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-padang-maroon mt-2">Dashboard Penjual & Keuangan</h2>
+            <p class="text-sm text-gray-600 mt-0.5">
+              Sinkronisasi otomatis dengan pesanan yang masuk pada aplikasi terhadap metrik BEP & target Siklus 1.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="adjustStock(1)" class="px-3.5 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-plus"></i> Tambah Stok
+            </button>
+            <button onclick="adjustStock(-1)" class="px-3.5 py-2.5 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-minus"></i> Kurangi Stok
+            </button>
+            <button onclick="resetDemoData()" class="px-4 py-2.5 rounded-xl border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+              <i class="fa-solid fa-rotate-left"></i> Reset Stok & Pesanan
+            </button>
+          </div>
+        </div>
+
+        <!-- Report Baseline Financial Metrics -->
+        <div>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-gray-500 mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-file-invoice-dollar text-padang-gold"></i> Metrik Laporan Usaha (Basis Siklus 1)
+          </h3>
+          <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-amber-200/80 shadow-sm">
+              <p class="text-xs font-medium text-gray-500">Modal Awal (TC)</p>
+              <p class="text-xl sm:text-2xl font-extrabold text-padang-maroon mt-1">Rp140.000</p>
+              <p class="text-[11px] text-gray-500 mt-1">Patungan kelompok</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-amber-200/80 shadow-sm">
+              <p class="text-xs font-medium text-gray-500">Target Produksi</p>
+              <p class="text-xl sm:text-2xl font-extrabold text-padang-ink mt-1">8 Porsi</p>
+              <p class="text-[11px] text-gray-500 mt-1">Target TR: Rp200.000</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-amber-200/80 shadow-sm">
+              <p class="text-xs font-medium text-gray-500">HPP / Porsi</p>
+              <p class="text-xl sm:text-2xl font-extrabold text-padang-ink mt-1">Rp17.500</p>
+              <p class="text-[11px] text-emerald-700 font-medium mt-1">Riil: Rp16.000/porsi</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-amber-200/80 shadow-sm">
+              <p class="text-xs font-medium text-gray-500">Break Even Point</p>
+              <p class="text-xl sm:text-2xl font-extrabold text-padang-gold mt-1">6 Porsi</p>
+              <p class="text-[11px] text-gray-500 mt-1">Titik impas (5,6 → 6)</p>
+            </div>
+            <div class="bg-gradient-to-br from-emerald-700 to-emerald-900 text-white rounded-2xl p-4 sm:p-5 shadow-md col-span-2 lg:col-span-1">
+              <p class="text-xs font-medium text-emerald-100">R/C Ratio (Laporan)</p>
+              <p class="text-2xl font-extrabold mt-1">1,43 <span class="text-xs font-semibold bg-white/20 px-2 py-0.5 rounded-full">(&gt; 1)</span></p>
+              <p class="text-[11px] text-emerald-100 mt-1"><i class="fa-solid fa-circle-check"></i> Layak & Menguntungkan</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real-Time Order Tracking Progress -->
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl p-6 border border-amber-200/80 shadow-sm space-y-5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-padang-maroon flex items-center gap-2">
+                <i class="fa-solid fa-bolt text-padang-gold"></i> Omzet Real-Time (Pesanan Masuk)
+              </h3>
+              <span id="dashStatusBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800">Belum Mencapai BEP</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="bg-padang-cream rounded-xl p-3 border border-amber-200">
+                <p class="text-[11px] text-gray-500 font-medium">Porsi Terjual</p>
+                <p id="dashSoldQty" class="text-xl sm:text-2xl font-extrabold text-padang-maroon">0</p>
+              </div>
+              <div class="bg-padang-cream rounded-xl p-3 border border-amber-200">
+                <p class="text-[11px] text-gray-500 font-medium">Total Omzet</p>
+                <p id="dashRevenue" class="text-lg sm:text-xl font-extrabold text-emerald-700">Rp0</p>
+              </div>
+              <div class="bg-padang-cream rounded-xl p-3 border border-amber-200">
+                <p class="text-[11px] text-gray-500 font-medium">Laba / Selisih</p>
+                <p id="dashProfit" class="text-lg sm:text-xl font-extrabold text-padang-ink">-Rp140.000</p>
+              </div>
+            </div>
+
+            <!-- Progress Bars -->
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                  <span class="text-gray-600">Progres BEP (Target 6 Porsi)</span>
+                  <span id="dashBepLabel" class="text-padang-gold">0 / 6 porsi (0%)</span>
+                </div>
+                <div class="w-full h-3 bg-gray-100 rounded-full overflow-hidden">
+                  <div id="dashBepBar" class="h-full bg-gradient-to-r from-amber-500 to-padang-gold rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                  <span class="text-gray-600">Progres Target Omzet (Rp200.000)</span>
+                  <span id="dashRevLabel" class="text-emerald-700">Rp0 / Rp200.000 (0%)</span>
+                </div>
+                <div class="w-full h-3 bg-gray-100 rounded-full overflow-hidden">
+                  <div id="dashRevBar" class="h-full bg-gradient-to-r from-emerald-500 to-emerald-700 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rincian Biaya Produksi (BBB, BOP, BTKL) -->
+          <div class="bg-white rounded-2xl p-6 border border-amber-200/80 shadow-sm">
+            <h3 class="font-bold text-padang-maroon mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-receipt text-padang-gold"></i> Realisasi Biaya Produksi (TC)
+            </h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead>
+                  <tr class="text-left text-xs uppercase text-gray-500 border-b border-amber-200">
+                    <th class="pb-2">Komponen</th>
+                    <th class="pb-2">Kategori</th>
+                    <th class="pb-2 text-right">Biaya</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100 text-gray-700">
+                  <tr>
+                    <td class="py-2 font-medium">Daging Sapi (½ kg)</td>
+                    <td class="py-2 text-xs text-gray-500">BBB</td>
+                    <td class="py-2 text-right font-semibold">Rp75.000</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 font-medium">Santan Kental (½ L)</td>
+                    <td class="py-2 text-xs text-gray-500">BBB</td>
+                    <td class="py-2 text-right font-semibold">Rp20.000</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 font-medium">Bumbu Rempah Padang</td>
+                    <td class="py-2 text-xs text-gray-500">BBB</td>
+                    <td class="py-2 text-right font-semibold">Rp20.000</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 font-medium">Garam, Gula & Minyak</td>
+                    <td class="py-2 text-xs text-gray-500">BOP</td>
+                    <td class="py-2 text-right font-semibold">Rp5.000</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 font-medium">Kemasan Box (20 pcs)*</td>
+                    <td class="py-2 text-xs text-gray-500">BOP</td>
+                    <td class="py-2 text-right font-semibold">Rp20.000</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 font-medium">Tenaga Kerja Kelompok</td>
+                    <td class="py-2 text-xs text-gray-500">BTKL</td>
+                    <td class="py-2 text-right font-semibold text-gray-400">Rp0</td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr class="border-t-2 border-padang-maroon/20 font-extrabold text-padang-maroon">
+                    <td class="pt-2.5" colspan="2">Total Modal Awal (TC)</td>
+                    <td class="pt-2.5 text-right">Rp140.000</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+            <p class="text-[11px] text-gray-500 mt-3 italic">*Dari 1 pak kemasan (20 pcs), 8 pcs terpakai (Rp8.000) & 12 pcs tersisa (Rp12.000) sebagai persediaan.</p>
+          </div>
+        </div>
+
+        <!-- Incoming Orders Table -->
+        <div class="bg-white rounded-2xl p-6 border border-amber-200/80 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-bold text-padang-maroon flex items-center gap-2">
+              <i class="fa-solid fa-list-check text-padang-gold"></i> Daftar Riwayat Pesanan Masuk
+            </h3>
+            <span id="orderCountBadge" class="text-xs font-bold bg-padang-maroon text-white px-3 py-1 rounded-full">0 Pesanan</span>
+          </div>
+          <div id="ordersListContainer" class="overflow-x-auto">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ABOUT / TEAM ==================== -->
+    <section id="tab-about" class="tab-panel hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+        <!-- School Header Card -->
+        <div class="bg-songket text-white rounded-3xl p-6 sm:p-10 shadow-xl border-2 border-padang-gold/50 text-center">
+          <span class="inline-block bg-padang-gold/25 border border-amber-400/50 text-amber-200 text-xs font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full mb-3">
+            Profil Usaha & Tim Pelaksana
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-extrabold">SMAN 1 Rancabungur</h2>
+          <p class="text-amber-100 mt-2 text-sm sm:text-base max-w-2xl mx-auto">
+            Proyek Mata Pelajaran Prakarya dan Kewirausahaan (PKWU) Fase F Kelas XI — Tahun Pelajaran 2026 / 2027.
+            Pengolahan Makanan Bahan Pangan Hewani Khas Nusantara.
+          </p>
+        </div>
+
+        <!-- Leadership (Kepala Sekolah & Guru Pembimbing) -->
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl p-6 border border-amber-200 shadow-sm flex items-center gap-5">
+            <div class="w-16 h-16 rounded-2xl bg-padang-maroon text-amber-300 flex items-center justify-center text-2xl shrink-0 shadow">
+              <i class="fa-solid fa-user-tie"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-padang-gold">Menyetujui • Kepala Sekolah</p>
+              <h3 class="text-lg sm:text-xl font-bold text-padang-ink mt-0.5">Winda Yulinda, SS., M.Pd.</h3>
+              <p class="text-sm text-gray-500">Kepala SMAN 1 Rancabungur</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-amber-200 shadow-sm flex items-center gap-5">
+            <div class="w-16 h-16 rounded-2xl bg-padang-gold text-padang-dark flex items-center justify-center text-2xl shrink-0 shadow">
+              <i class="fa-solid fa-chalkboard-user"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-padang-maroon">Mengetahui • Guru Pembimbing PKWU</p>
+              <h3 class="text-lg sm:text-xl font-bold text-padang-ink mt-0.5">Erik Ferdiansyah, S.E.</h3>
+              <p class="text-sm text-gray-600 font-mono">NIP. 198004202024211003</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Team Members -->
+        <div>
+          <div class="mb-6">
+            <h3 class="font-serif text-2xl font-bold text-padang-maroon">Anggota Kelompok 1 (Kelas XI)</h3>
+            <p class="text-sm text-gray-600 mt-1">Pembagian tugas dan divisi kerja dalam pelaksanaan usaha Rendang Khas Padang.</p>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" id="teamGrid">
+            <!-- Rendered dynamically via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-padang-dark text-amber-100/80 border-t border-padang-gold/30 py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-center sm:text-left">
+      <p>© 2026 <strong>Rendang Khas Padang — Kelompok 1</strong> • SMAN 1 Rancabungur</p>
+      <p class="text-amber-300/90">Tugas Proyek PKWU Fase F Kelas XI • TA 2026/2027</p>
+    </div>
+  </footer>
+
+  <!-- ==================== CART & CHECKOUT SLIDE-OVER DRAWER ==================== -->
+  <div id="cartDrawerBackdrop" onclick="closeCartDrawer()" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Drawer Header -->
+    <div class="bg-padang-maroon text-white px-5 py-4 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-2.5">
+        <i class="fa-solid fa-bag-shopping text-amber-400 text-lg"></i>
+        <h3 class="font-bold text-lg">Keranjang Pre-Order</h3>
+      </div>
+      <button onclick="closeCartDrawer()" class="w-9 h-9 rounded-lg hover:bg-white/15 flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+    </div>
+
+    <!-- Drawer Body -->
+    <div class="flex-1 overflow-y-auto p-5 space-y-6">
+      <!-- Cart Items -->
+      <div id="cartItemsContainer" class="space-y-3">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Checkout Form (shown when cart not empty) -->
+      <form id="checkoutForm" onsubmit="handleCheckout(event)" class="hidden space-y-4 border-t border-amber-200 pt-5">
+        <h4 class="font-bold text-padang-maroon text-sm uppercase tracking-wider flex items-center gap-2">
+          <i class="fa-solid fa-clipboard-list text-padang-gold"></i> Data Pemesanan
+        </h4>
+
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">Nama Lengkap Pemesan *</label>
+          <input type="text" id="custName" required placeholder="Contoh: Budi Santoso" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-padang-gold focus:border-padang-gold" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Kelas / Status / Umum *</label>
+            <input type="text" id="custRole" required placeholder="XI IPA 1 / Guru / Umum" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-padang-gold focus:border-padang-gold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">No. WhatsApp *</label>
+            <input type="tel" id="custPhone" required placeholder="0812xxxxxxxx" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-padang-gold focus:border-padang-gold" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">Catatan / Waktu Ambil</label>
+          <input type="text" id="custPickupNote" placeholder="Contoh: Ambil jam istirahat ke-1 / besok pagi" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-padang-gold focus:border-padang-gold" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Metode Pengambilan</label>
+            <select id="custDelivery" class="w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-padang-gold">
+              <option value="Ambil di Kantin/Kelas">Ambil di Kantin/Kelas</option>
+              <option value="Diantar ke Kelas/Ruang Guru">Diantar</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Metode Pembayaran</label>
+            <select id="custPayment" class="w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-padang-gold">
+              <option value="Tunai / COD">Tunai / COD</option>
+              <option value="Transfer / QRIS">Transfer / QRIS</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Summary Box -->
+        <div class="bg-padang-cream rounded-xl p-4 border border-amber-200 space-y-1.5">
+          <div class="flex justify-between text-xs text-gray-600">
+            <span>Total Porsi</span>
+            <span id="checkoutTotalQty" class="font-bold">0 porsi</span>
+          </div>
+          <div class="flex justify-between text-base font-extrabold text-padang-maroon pt-1 border-t border-amber-200">
+            <span>Total Bayar</span>
+            <span id="checkoutTotalPrice">Rp0</span>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full bg-padang-maroon hover:bg-padang-dark text-white font-bold py-3.5 rounded-xl shadow-lg transition active:scale-[0.98] flex items-center justify-center gap-2">
+          <i class="fa-solid fa-check-circle text-amber-400"></i> Pesan Sekarang
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- ==================== DIGITAL RECEIPT MODAL ==================== -->
+  <div id="receiptModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden border border-amber-200 animate-fade-in">
+      <div class="bg-padang-maroon text-white p-5 text-center">
+        <div class="w-12 h-12 rounded-full bg-emerald-500 text-white mx-auto flex items-center justify-center text-xl shadow-md mb-2">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h3 class="font-serif text-xl font-bold">Pesanan Berhasil Dicatat!</h3>
+        <p class="text-xs text-amber-200 mt-0.5">Struk / Nota Pemesanan Digital</p>
+      </div>
+      <div id="receiptContent" class="p-5 space-y-4 text-sm">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="p-5 pt-0 space-y-2.5">
+        <a id="receiptWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 shadow transition">
+          <i class="fa-brands fa-whatsapp text-lg"></i> Kirim Pesanan via WhatsApp
+        </a>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="copyReceiptText()" class="py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-padang-maroon font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+            <i class="fa-regular fa-copy"></i> Salin Nota
+          </button>
+          <button onclick="closeReceiptModal()" class="py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold text-xs transition">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden bg-padang-dark text-white text-sm font-semibold px-5 py-3 rounded-2xl shadow-xl border border-padang-gold/60 items-center gap-2.5 toast-enter">
+    <i class="fa-solid fa-circle-check text-amber-400"></i>
+    <span id="toastMsg">Berhasil ditambahkan!</span>
+  </div>
+
+  <!-- ==================== FIREBASE REAL-TIME SYNC MODULE ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      addDoc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'rendang-sman1-rancabungur';
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+
+    const STATUS_OPTIONS = ['Menunggu', 'Diproses', 'Selesai/Lunas'];
+
+    async function initCloudSync() {
+      try {
+        if (typeof __firebase_config === 'undefined') {
+          console.warn('Konfigurasi cloud belum tersedia, berjalan dalam mode lokal sementara.');
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        if (!currentUser) return;
+
+        // Subscribe to public real-time orders
+        const ordersCol = collection(db, 'artifacts', appId, 'public', 'data', 'orders');
+        onSnapshot(ordersCol, (snapshot) => {
+          const liveOrders = [];
+          snapshot.forEach((docSnap) => {
+            liveOrders.push({ id: docSnap.id, ...docSnap.data() });
+          });
+          // Sort newest first in memory (no compound query)
+          liveOrders.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          window.syncOrdersFromCloud(liveOrders);
+        }, (err) => {
+          console.error('Gagal menyinkronkan pesanan:', err);
+        });
+
+        // Subscribe to public stock settings
+        const settingsDoc = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'stock');
+        onSnapshot(settingsDoc, (docSnap) => {
+          if (docSnap.exists()) {
+            const data = docSnap.data();
+            if (typeof data.totalStock === 'number') {
+              window.syncStockFromCloud(data.totalStock);
+            }
+          } else {
+            // Initialize default stock = 8
+            setDoc(settingsDoc, { totalStock: 8 }).catch(() => {});
+          }
+        }, (err) => {
+          console.error('Gagal menyinkronkan stok:', err);
+        });
+      } catch (err) {
+        console.error('Inisialisasi cloud gagal:', err);
+      }
+    }
+
+    // Expose cloud helpers to the main UI script
+    window.cloudSaveOrder = async (orderObj) => {
+      if (!db || !currentUser) return false;
+      try {
+        const ordersCol = collection(db, 'artifacts', appId, 'public', 'data', 'orders');
+        await addDoc(ordersCol, {
+          ...orderObj,
+          createdAt: Date.now()
+        });
+        return true;
+      } catch (e) {
+        console.error('Gagal menyimpan pesanan ke cloud:', e);
+        return false;
+      }
+    };
+
+    window.cloudUpdateOrderStatus = async (docId, newStatus) => {
+      if (!db || !currentUser || !docId) return false;
+      try {
+        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'orders', docId);
+        await updateDoc(ref, { status: newStatus });
+        return true;
+      } catch (e) {
+        console.error('Gagal update status pesanan:', e);
+        return false;
+      }
+    };
+
+    window.cloudDeleteOrder = async (docId) => {
+      if (!db || !currentUser || !docId) return false;
+      try {
+        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'orders', docId);
+        await deleteDoc(ref);
+        return true;
+      } catch (e) {
+        console.error('Gagal menghapus pesanan:', e);
+        return false;
+      }
+    };
+
+    window.cloudSetTotalStock = async (newTotal) => {
+      if (!db || !currentUser) return false;
+      try {
+        const settingsDoc = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'stock');
+        await setDoc(settingsDoc, { totalStock: newTotal });
+        return true;
+      } catch (e) {
+        console.error('Gagal memperbarui stok:', e);
+        return false;
+      }
+    };
+
+    window.STATUS_OPTIONS = STATUS_OPTIONS;
+    initCloudSync();
+  </script>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // ===================== CONSTANTS & REPORT DATA =====================
+    let TOTAL_INITIAL_STOCK = 8; // Stok Siklus 1 (bisa diatur/ditambah oleh admin secara real-time)
+    const CAPITAL_COST = 140000; // Modal Awal (TC)
+    const BEP_UNITS = 6;         // Break Even Point (unit)
+    const TARGET_REVENUE = 200000; // Target Omzet (8 x Rp25.000)
+
+    const MENU_ITEMS = [
+      {
+        id: 'original',
+        name: 'Rendang Daging Sapi Khas Padang',
+        subtitle: 'Porsi Standar',
+        price: 25000,
+        badge: 'Menu Utama',
+        description: 'Daging sapi pilihan dimasak slow cooking dengan santan kental dan rempah khas Padang hingga bumbu meresap dan mengering sempurna. Kemasan box food grade.',
+        tags: ['Daging Sapi Pilihan', 'Slow Cooking', 'Box Food Grade']
+      },
+      {
+        id: 'lengkap',
+        name: 'Paket Lengkap',
+        subtitle: 'Rendang + Nasi Hangat + Sambal Hijau',
+        price: 30000,
+        badge: 'Rekomendasi Hemat',
+        description: 'Pengembangan menu spesial sesuai saran laporan: 1 porsi Rendang Daging Sapi dilengkapi nasi putih hangat pulen dan sambal hijau khas Padang.',
+        tags: ['Rendang Sapi', 'Nasi Hangat', 'Sambal Hijau']
+      }
+    ];
+
+    const SPICE_LEVELS = ['Tidak Pedas', 'Sedang', 'Pedas'];
+
+    const TEAM_MEMBERS = [
+      { no: 1, name: 'Leni Herlina', role: 'Ketua / Koordinator Produksi', icon: 'fa-crown' },
+      { no: 2, name: 'Lina Herlina', role: 'Keuangan, HPP, BEP dan R/C Ratio', icon: 'fa-calculator' },
+      { no: 3, name: 'Alisa Putri Fajriani', role: 'Kajian Bahan dan Quality Assurance', icon: 'fa-shield-halved' },
+      { no: 4, name: 'Darma Putra Zaelani Abidin', role: 'Pemasaran, Pre-Order dan Logistik', icon: 'fa-bullhorn' },
+      { no: 5, name: 'Keysia', role: 'Pengolahan dan Standar Resep', icon: 'fa-mortar-pestle' },
+      { no: 6, name: 'Saskia', role: 'Pengemasan Food Grade, Higienitas dan Distribusi', icon: 'fa-box' }
+    ];
+
+    // ===================== APP STATE (IN-MEMORY + REAL-TIME CLOUD SYNC) =====================
+    let cart = [];
+    let orders = [];
+    let lastReceiptText = '';
+
+    // ===================== HELPERS =====================
+    function formatRupiah(num) {
+      const prefix = num < 0 ? '-Rp' : 'Rp';
+      return prefix + Math.abs(Math.round(num)).toLocaleString('id-ID');
+    }
+
+    window.syncOrdersFromCloud = function(liveOrders) {
+      orders = liveOrders;
+      updateStockUI();
+      renderMenu();
+      renderDashboard();
+    };
+
+    window.syncStockFromCloud = function(newTotalStock) {
+      TOTAL_INITIAL_STOCK = Math.max(0, newTotalStock);
+      updateStockUI();
+      renderMenu();
+      renderDashboard();
+    };
+
+    function getSoldPortions() {
+      return orders.reduce((sum, ord) => sum + ord.totalQty, 0);
+    }
+
+    function getRemainingStock() {
+      return Math.max(0, TOTAL_INITIAL_STOCK - getSoldPortions());
+    }
+
+    function getCartQty() {
+      return cart.reduce((sum, item) => sum + item.qty, 0);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msg = document.getElementById('toastMsg');
+      msg.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+
+    // ===================== TABS NAVIGATION =====================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      // Desktop nav styles
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.className = 'nav-tab px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 bg-padang-gold text-white shadow';
+        } else {
+          btn.className = 'nav-tab px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-amber-100 hover:bg-white/10';
+        }
+      });
+
+      // Mobile nav styles
+      document.querySelectorAll('.nav-tab-mobile').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.className = 'nav-tab-mobile flex-1 py-2 px-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 bg-padang-gold text-white';
+        } else {
+          btn.className = 'nav-tab-mobile flex-1 py-2 px-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 text-amber-100';
+        }
+      });
+
+      if (tabId === 'dashboard') renderDashboard();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ===================== RENDER MENU & CUSTOMIZATION =====================
+    function renderMenu() {
+      const grid = document.getElementById('menuGrid');
+      const remaining = getRemainingStock();
+
+      grid.innerHTML = MENU_ITEMS.map(item => `
+        <article class="bg-white rounded-3xl shadow-md border border-amber-200/90 overflow-hidden flex flex-col justify-between hover:shadow-xl transition">
+          <div>
+            <!-- Card Top Banner -->
+            <div class="bg-gradient-to-r from-padang-maroon to-red-900 text-white p-5 sm:p-6 relative">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="inline-block bg-padang-gold text-padang-dark text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full mb-2">
+                    ${item.badge}
+                  </span>
+                  <h4 class="font-serif text-xl sm:text-2xl font-bold">${item.name}</h4>
+                  <p class="text-xs sm:text-sm text-amber-200 mt-0.5">${item.subtitle}</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="text-[11px] text-amber-200">Harga</p>
+                  <p class="text-xl sm:text-2xl font-extrabold text-amber-400">${formatRupiah(item.price)}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-5 sm:p-6 space-y-4">
+              <p class="text-sm text-gray-600 leading-relaxed">${item.description}</p>
+
+              <div class="flex flex-wrap gap-2">
+                ${item.tags.map(t => `<span class="text-xs font-medium bg-amber-50 text-padang-maroon border border-amber-200 px-2.5 py-1 rounded-lg">${t}</span>`).join('')}
+              </div>
+
+              <!-- Spice Level Selector -->
+              <div>
+                <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">
+                  <i class="fa-solid fa-pepper-hot text-red-600 mr-1"></i> Tingkat Kepedasan
+                </label>
+                <div class="grid grid-cols-3 gap-2">
+                  ${SPICE_LEVELS.map((lvl, idx) => `
+                    <label class="cursor-pointer">
+                      <input type="radio" name="spice-${item.id}" value="${lvl}" ${idx === 1 ? 'checked' : ''} class="peer sr-only" />
+                      <div class="text-center py-2 px-1 rounded-xl border border-gray-200 text-xs font-semibold text-gray-600 peer-checked:bg-padang-maroon peer-checked:text-white peer-checked:border-padang-maroon transition">
+                        ${lvl}
+                      </div>
+                    </label>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Special Notes -->
+              <div>
+                <label for="note-${item.id}" class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">
+                  Catatan Khusus (Opsional)
+                </label>
+                <input id="note-${item.id}" type="text" placeholder="Contoh: Banyakin bumbu, tanpa daun jeruk..." class="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-padang-gold" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Action -->
+          <div class="px-5 pb-5 sm:px-6 sm:pb-6">
+            <button onclick="addToCart('${item.id}')" ${remaining <= 0 ? 'disabled' : ''} class="w-full py-3.5 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 shadow-md active:scale-[0.98] ${
+              remaining <= 0
+                ? 'bg-gray-200 text-gray-500 cursor-not-allowed'
+                : 'bg-padang-gold hover:bg-amber-500 text-padang-dark'
+            }">
+              <i class="fa-solid ${remaining <= 0 ? 'fa-ban' : 'fa-cart-plus'}"></i>
+              ${remaining <= 0 ? 'Stok Siklus 1 Habis (Sold Out)' : 'Tambah ke Keranjang'}
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // ===================== STOCK BADGE UPDATE =====================
+    function updateStockUI() {
+      const remaining = getRemainingStock();
+      document.getElementById('heroStockCount').textContent = remaining;
+      document.getElementById('catalogStockCount').textContent = remaining;
+
+      const stockAlert = document.getElementById('stockAlertBar');
+      if (stockAlert) {
+        stockAlert.innerHTML = `<i class="fa-solid fa-fire text-padang-gold"></i> Tersedia <span id="catalogStockCount" class="font-extrabold text-padang-maroon">${remaining}</span> dari ${TOTAL_INITIAL_STOCK} porsi`;
+      }
+
+      const heroBadge = document.getElementById('heroStockBadge');
+      if (remaining <= 0) {
+        heroBadge.className = 'inline-flex items-center gap-1.5 bg-red-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow-md';
+      } else if (remaining <= 2) {
+        heroBadge.className = 'inline-flex items-center gap-1.5 bg-amber-500 text-padang-dark text-xs font-bold px-3.5 py-1.5 rounded-full shadow-md';
+      } else {
+        heroBadge.className = 'inline-flex items-center gap-1.5 bg-emerald-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow-md';
+      }
+
+      document.getElementById('headerCartBadge').textContent = getCartQty();
+    }
+
+    // ===================== CART LOGIC =====================
+    function addToCart(menuId) {
+      const remaining = getRemainingStock();
+      const currentCartQty = getCartQty();
+
+      if (currentCartQty >= remaining) {
+        showToast(`Maaf, sisa stok saat ini hanya ${remaining} porsi.`);
+        return;
+      }
+
+      const item = MENU_ITEMS.find(m => m.id === menuId);
+      const spiceEl = document.querySelector(`input[name="spice-${menuId}"]:checked`);
+      const spice = spiceEl ? spiceEl.value : 'Sedang';
+      const noteEl = document.getElementById(`note-${menuId}`);
+      const note = noteEl ? noteEl.value.trim() : '';
+
+      const key = `${menuId}|${spice}|${note}`;
+      const existing = cart.find(c => c.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key,
+          id: item.id,
+          name: item.name,
+          price: item.price,
+          spice,
+          note,
+          qty: 1
+        });
+      }
+
+      if (noteEl) noteEl.value = '';
+      updateStockUI();
+      renderCart();
+      showToast(`${item.name} (${spice}) ditambahkan!`);
+    }
+
+    function updateCartItemQty(index, delta) {
+      const target = cart[index];
+      if (!target) return;
+
+      if (delta > 0 && getCartQty() >= getRemainingStock()) {
+        showToast(`Maksimal ${getRemainingStock()} porsi sesuai sisa stok.`);
+        return;
+      }
+
+      target.qty += delta;
+      if (target.qty <= 0) {
+        cart.splice(index, 1);
+      }
+
+      updateStockUI();
+      renderCart();
+    }
+
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      updateStockUI();
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItemsContainer');
+      const form = document.getElementById('checkoutForm');
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 text-gray-500">
+            <div class="w-16 h-16 rounded-full bg-amber-50 text-padang-gold mx-auto flex items-center justify-center text-2xl mb-3">
+              <i class="fa-solid fa-basket-shopping"></i>
+            </div>
+            <p class="font-bold text-gray-700">Keranjang masih kosong</p>
+            <p class="text-xs mt-1">Pilih menu Rendang Khas Padang untuk mulai memesan.</p>
+          </div>
+        `;
+        form.classList.add('hidden');
+        return;
+      }
+
+      form.classList.remove('hidden');
+      let totalQty = 0;
+      let totalPrice = 0;
+
+      container.innerHTML = cart.map((item, idx) => {
+        totalQty += item.qty;
+        totalPrice += item.price * item.qty;
+        return `
+          <div class="bg-padang-cream border border-amber-200 rounded-2xl p-3.5 flex gap-3 items-start">
+            <div class="flex-1 min-w-0">
+              <p class="font-bold text-padang-maroon text-sm truncate">${item.name}</p>
+              <p class="text-xs text-gray-600">Pedas: <span class="font-semibold">${item.spice}</span></p>
+              ${item.note ? `<p class="text-xs text-amber-800 italic mt-0.5">"${item.note}"</p>` : ''}
+              <p class="text-sm font-extrabold text-padang-ink mt-1">${formatRupiah(item.price * item.qty)}</p>
+            </div>
+            <div class="flex flex-col items-end gap-2 shrink-0">
+              <button onclick="removeCartItem(${idx})" class="text-gray-400 hover:text-red-600 text-xs transition" title="Hapus">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+              <div class="flex items-center gap-1.5 bg-white border border-amber-300 rounded-lg p-0.5">
+                <button onclick="updateCartItemQty(${idx}, -1)" class="w-6 h-6 rounded bg-amber-100 hover:bg-amber-200 text-padang-maroon font-bold text-xs">−</button>
+                <span class="w-5 text-center text-xs font-bold">${item.qty}</span>
+                <button onclick="updateCartItemQty(${idx}, 1)" class="w-6 h-6 rounded bg-padang-maroon hover:bg-padang-dark text-white font-bold text-xs">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('checkoutTotalQty').textContent = `${totalQty} porsi`;
+      document.getElementById('checkoutTotalPrice').textContent = formatRupiah(totalPrice);
+    }
+
+    function openCartDrawer() {
+      renderCart();
+      document.getElementById('cartDrawerBackdrop').classList.remove('hidden');
+      document.getElementById('cartDrawer').classList.remove('translate-x-full');
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cartDrawerBackdrop').classList.add('hidden');
+      document.getElementById('cartDrawer').classList.add('translate-x-full');
+    }
+
+    // ===================== CHECKOUT & RECEIPT =====================
+    async function handleCheckout(e) {
+      e.preventDefault();
+      if (cart.length === 0) return;
+
+      const totalQty = getCartQty();
+      if (totalQty > getRemainingStock()) {
+        showToast(`Stok tidak cukup! Tersisa ${getRemainingStock()} porsi.`);
+        return;
+      }
+
+      const name = document.getElementById('custName').value.trim();
+      const role = document.getElementById('custRole').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const pickupNote = document.getElementById('custPickupNote').value.trim();
+      const delivery = document.getElementById('custDelivery').value;
+      const payment = document.getElementById('custPayment').value;
+      const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      const orderCode = 'RKP-' + String(Date.now()).slice(-5);
+      const timestamp = new Date().toLocaleString('id-ID', {
+        dateStyle: 'medium',
+        timeStyle: 'short'
+      });
+
+      const newOrder = {
+        code: orderCode,
+        timestamp,
+        name,
+        role,
+        phone,
+        pickupNote,
+        delivery,
+        payment,
+        items: [...cart],
+        totalQty,
+        totalPrice,
+        status: 'Menunggu',
+        createdAt: Date.now()
+      };
+
+      const savedToCloud = window.cloudSaveOrder ? await window.cloudSaveOrder(newOrder) : false;
+      if (!savedToCloud) {
+        orders.unshift(newOrder);
+      }
+
+      cart = [];
+      e.target.reset();
+      closeCartDrawer();
+      updateStockUI();
+      renderMenu();
+      renderDashboard();
+      showReceiptModal(newOrder);
+      showToast('Pesanan berhasil dikirim & tersinkronisasi!');
+    }
+
+    function showReceiptModal(order) {
+      const itemLines = order.items
+        .map(i => `• ${i.qty}x ${i.name} (${i.spice})${i.note ? ` [${i.note}]` : ''} = ${formatRupiah(i.price * i.qty)}`)
+        .join('\n');
+
+      lastReceiptText =
+        `*NOTA PRE-ORDER — RENDANG KHAS PADANG*\n` +
+        `Kelompok 1 • SMAN 1 Rancabungur\n` +
+        `--------------------------------\n` +
+        `Kode Order: ${order.code}\n` +
+        `Waktu: ${order.timestamp}\n` +
+        `Pemesan: ${order.name} (${order.role})\n` +
+        `No. WA: ${order.phone}\n` +
+        (order.pickupNote ? `Catatan/Waktu Ambil: ${order.pickupNote}\n` : '') +
+        `Pengambilan: ${order.delivery}\n` +
+        `Pembayaran: ${order.payment}\n` +
+        `--------------------------------\n` +
+        `Detail Pesanan:\n${itemLines}\n` +
+        `--------------------------------\n` +
+        `*TOTAL BAYAR: ${formatRupiah(order.totalPrice)}* (${order.totalQty} porsi)\n\n` +
+        `Terima kasih telah memesan!`;
+
+      document.getElementById('receiptContent').innerHTML = `
+        <div class="bg-padang-cream border border-amber-200 rounded-2xl p-4 space-y-2 text-xs">
+          <div class="flex justify-between"><span class="text-gray-500">Kode Order</span><span class="font-mono font-bold text-padang-maroon">${order.code}</span></div>
+          <div class="flex justify-between"><span class="text-gray-500">Waktu</span><span class="font-medium">${order.timestamp}</span></div>
+          <div class="flex justify-between"><span class="text-gray-500">Pemesan</span><span class="font-bold">${order.name} (${order.role})</span></div>
+          ${order.pickupNote ? `<div class="flex justify-between"><span class="text-gray-500">Catatan/Ambil</span><span class="font-medium text-right">${order.pickupNote}</span></div>` : ''}
+          <div class="flex justify-between"><span class="text-gray-500">Pengambilan</span><span>${order.delivery}</span></div>
+          <div class="flex justify-between"><span class="text-gray-500">Pembayaran</span><span>${order.payment}</span></div>
+        </div>
+        <div class="space-y-1.5">
+          <p class="text-xs font-bold uppercase text-gray-500">Detail Pesanan</p>
+          ${order.items.map(i => `
+            <div class="flex justify-between text-xs border-b border-gray-100 pb-1.5">
+              <div>
+                <p class="font-semibold text-gray-800">${i.qty}x ${i.name}</p>
+                <p class="text-gray-500">${i.spice}${i.note ? ` • "${i.note}"` : ''}</p>
+              </div>
+              <span class="font-bold">${formatRupiah(i.price * i.qty)}</span>
+            </div>
+          `).join('')}
+        </div>
+        <div class="flex justify-between items-center bg-amber-50 rounded-xl px-4 py-3 border border-amber-200">
+          <span class="font-bold text-padang-maroon">TOTAL BAYAR</span>
+          <span class="text-lg font-extrabold text-padang-maroon">${formatRupiah(order.totalPrice)}</span>
+        </div>
+      `;
+
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(lastReceiptText)}`;
+      document.getElementById('receiptWaBtn').href = waUrl;
+
+      const modal = document.getElementById('receiptModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeReceiptModal() {
+      const modal = document.getElementById('receiptModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyReceiptText() {
+      if (!lastReceiptText) return;
+      const ta = document.createElement('textarea');
+      ta.value = lastReceiptText;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Nota berhasil disalin ke clipboard!');
+      } catch (e) {
+        showToast('Gagal menyalin nota.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ===================== DASHBOARD RENDERING =====================
+    function renderDashboard() {
+      const soldQty = getSoldPortions();
+      const revenue = orders.reduce((sum, o) => sum + o.totalPrice, 0);
+      const profit = revenue - CAPITAL_COST;
+
+      document.getElementById('dashSoldQty').textContent = soldQty;
+      document.getElementById('dashRevenue').textContent = formatRupiah(revenue);
+      const profitEl = document.getElementById('dashProfit');
+      profitEl.textContent = formatRupiah(profit);
+      profitEl.className = `text-lg sm:text-xl font-extrabold ${profit >= 0 ? 'text-emerald-700' : 'text-red-600'}`;
+
+      const bepPct = Math.min(100, Math.round((soldQty / BEP_UNITS) * 100));
+      const revPct = Math.min(100, Math.round((revenue / TARGET_REVENUE) * 100));
+
+      document.getElementById('dashBepLabel').textContent = `${soldQty} / ${BEP_UNITS} porsi (${bepPct}%)`;
+      document.getElementById('dashBepBar').style.width = `${bepPct}%`;
+
+      document.getElementById('dashRevLabel').textContent = `${formatRupiah(revenue)} / ${formatRupiah(TARGET_REVENUE)} (${revPct}%)`;
+      document.getElementById('dashRevBar').style.width = `${revPct}%`;
+
+      const statusBadge = document.getElementById('dashStatusBadge');
+      if (soldQty >= BEP_UNITS) {
+        statusBadge.textContent = 'BEP Terlampaui (Untung)';
+        statusBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800';
+      } else {
+        statusBadge.textContent = 'Menuju Titik Impas (BEP)';
+        statusBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800';
+      }
+
+      document.getElementById('orderCountBadge').textContent = `${orders.length} Pesanan`;
+
+      const container = document.getElementById('ordersListContainer');
+      if (orders.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 text-gray-500 text-sm">
+            <i class="fa-regular fa-folder-open text-3xl text-amber-300 mb-2 block"></i>
+            Belum ada pesanan masuk pada sesi ini. Pesanan baru akan tampil di sini secara otomatis.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <table class="w-full text-sm min-w-[640px]">
+          <thead>
+            <tr class="text-left text-xs uppercase text-gray-500 border-b border-amber-200">
+              <th class="pb-3 pr-3">Kode</th>
+              <th class="pb-3 pr-3">Pemesan</th>
+              <th class="pb-3 pr-3">Detail Item</th>
+              <th class="pb-3 pr-3 text-right">Total</th>
+              <th class="pb-3 pr-3 text-center">Status</th>
+              <th class="pb-3 text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100">
+            ${orders.map((ord, idx) => `
+              <tr class="hover:bg-amber-50/40">
+                <td class="py-3 pr-3 font-mono font-bold text-padang-maroon text-xs">${ord.code}</td>
+                <td class="py-3 pr-3">
+                  <p class="font-semibold text-gray-800">${ord.name}</p>
+                  <p class="text-xs text-gray-500">${ord.role} • ${ord.delivery}</p>
+                  ${ord.pickupNote ? `<p class="text-[11px] text-amber-800 italic">Catatan: ${ord.pickupNote}</p>` : ''}
+                </td>
+                <td class="py-3 pr-3 text-xs text-gray-600">
+                  ${ord.items.map(i => `<div>${i.qty}x ${i.name} (${i.spice})</div>`).join('')}
+                </td>
+                <td class="py-3 pr-3 text-right font-bold text-padang-ink">${formatRupiah(ord.totalPrice)}</td>
+                <td class="py-3 pr-3 text-center">
+                  <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${
+                    ord.status === 'Selesai/Lunas' || ord.status === 'Selesai'
+                      ? 'bg-emerald-100 text-emerald-700'
+                      : ord.status === 'Diproses'
+                        ? 'bg-sky-100 text-sky-700'
+                        : 'bg-amber-100 text-amber-800'
+                  }">${ord.status}</span>
+                </td>
+                <td class="py-3 text-right space-x-1.5 whitespace-nowrap">
+                  <button onclick="cycleOrderStatus(${idx})" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 transition" title="Ubah Status (Menunggu → Diproses → Selesai/Lunas)">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                  </button>
+                  <button onclick="deleteOrder(${idx})" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-red-50 hover:bg-red-100 text-red-700 transition" title="Hapus Pesanan">
+                    <i class="fa-solid fa-trash-can"></i>
+                  </button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    async function cycleOrderStatus(index) {
+      const ord = orders[index];
+      if (!ord) return;
+      const cycle = ['Menunggu', 'Diproses', 'Selesai/Lunas'];
+      const currentIdx = cycle.indexOf(ord.status);
+      const nextStatus = cycle[(currentIdx + 1) % cycle.length];
+
+      if (ord.id && window.cloudUpdateOrderStatus) {
+        await window.cloudUpdateOrderStatus(ord.id, nextStatus);
+      } else {
+        ord.status = nextStatus;
+        renderDashboard();
+      }
+      showToast(`Status pesanan diubah ke "${nextStatus}".`);
+    }
+
+    async function deleteOrder(index) {
+      const ord = orders[index];
+      if (!ord) return;
+      if (ord.id && window.cloudDeleteOrder) {
+        await window.cloudDeleteOrder(ord.id);
+      } else {
+        orders.splice(index, 1);
+        updateStockUI();
+        renderMenu();
+        renderDashboard();
+      }
+      showToast('Pesanan dihapus & stok dikembalikan.');
+    }
+
+    async function adjustStock(delta) {
+      const sold = getSoldPortions();
+      const nextTotal = Math.max(sold, TOTAL_INITIAL_STOCK + delta);
+      if (window.cloudSetTotalStock) {
+        const ok = await window.cloudSetTotalStock(nextTotal);
+        if (!ok) {
+          TOTAL_INITIAL_STOCK = nextTotal;
+          updateStockUI();
+          renderMenu();
+          renderDashboard();
+        }
+      } else {
+        TOTAL_INITIAL_STOCK = nextTotal;
+        updateStockUI();
+        renderMenu();
+        renderDashboard();
+      }
+      showToast(`Total stok diatur menjadi ${nextTotal} porsi.`);
+    }
+
+    async function resetDemoData() {
+      const toDelete = [...orders];
+      for (const ord of toDelete) {
+        if (ord.id && window.cloudDeleteOrder) {
+          await window.cloudDeleteOrder(ord.id);
+        }
+      }
+      orders = [];
+      cart = [];
+      TOTAL_INITIAL_STOCK = 8;
+      if (window.cloudSetTotalStock) {
+        await window.cloudSetTotalStock(8);
+      }
+      updateStockUI();
+      renderMenu();
+      renderCart();
+      renderDashboard();
+      showToast('Stok & pesanan direset ke awal (8 porsi).');
+    }
+
+    function toggleOrderStatus(index) {
+      if (!orders[index]) return;
+      orders[index].status = orders[index].status === 'Selesai' ? 'Menunggu' : 'Selesai';
+      saveOrders();
+      renderDashboard();
+      showToast('Status pesanan diperbarui.');
+    }
+
+    function deleteOrder(index) {
+      orders.splice(index, 1);
+      saveOrders();
+      updateStockUI();
+      renderMenu();
+      renderDashboard();
+      showToast('Pesanan dihapus & stok dikembalikan.');
+    }
+
+    function resetDemoData() {
+      orders = [];
+      cart = [];
+      saveOrders();
+      updateStockUI();
+      renderMenu();
+      renderCart();
+      renderDashboard();
+      showToast('Stok direset kembali ke 8 porsi.');
+    }
+
+    // ===================== RENDER TEAM =====================
+    function renderTeam() {
+      const grid = document.getElementById('teamGrid');
+      grid.innerHTML = TEAM_MEMBERS.map(m => `
+        <div class="bg-white rounded-2xl p-5 border border-amber-200/90 shadow-sm hover:shadow-md transition flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-padang-maroon flex items-center justify-center text-lg font-bold shrink-0">
+            <i class="fa-solid ${m.icon}"></i>
+          </div>
+          <div>
+            <span class="text-[11px] font-bold text-padang-gold uppercase">Anggota #${m.no}</span>
+            <h4 class="font-bold text-padang-ink text-base leading-snug">${m.name}</h4>
+            <p class="text-xs text-gray-600 mt-1">${m.role}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ===================== INITIALIZATION =====================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderMenu();
+      renderTeam();
+      updateStockUI();
+      renderDashboard();
+    });
+  </script>
+</body>
+</html>
